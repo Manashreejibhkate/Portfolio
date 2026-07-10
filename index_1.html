@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Manashree Jibhkate — AI/ML Engineer</title>
+<meta name="description" content="Portfolio of Manashree Jibhkate — AI/ML engineer specializing in computer vision, deep learning, and generative AI." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#101114;
+    --bg-panel:#17181D;
+    --bg-panel-2:#1D1F25;
+    --line:rgba(201,205,211,0.10);
+    --line-strong:rgba(201,205,211,0.22);
+    --text:#F2F0EC;
+    --text-muted:#A4A8B0;
+    --text-faint:#686C74;
+    --teal:#B08D57;
+    --teal-dim:rgba(176,141,87,0.13);
+    --amber:#C9CDD3;
+    --amber-dim:rgba(201,205,211,0.10);
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal); color:#08110E;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Fraunces', serif;}
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* faint scanning grid backdrop */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(10,17,32,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600; font-size:16px; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{width:7px; height:7px; background:var(--teal); border-radius:50%; box-shadow:0 0 8px var(--teal);}
+  nav ul{list-style:none; display:flex; gap:28px; margin:0; padding:0;}
+  nav a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; color:var(--text-muted); letter-spacing:0.03em;
+    transition:color 0.2s;
+    display:flex; gap:6px; align-items:baseline;
+  }
+  nav a .idx{color:var(--text-faint);}
+  nav a:hover{color:var(--teal);}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    border:1px solid var(--line-strong); padding:8px 14px;
+    color:var(--text); transition:all 0.2s; white-space:nowrap;
+  }
+  .nav-cta:hover{border-color:var(--teal); color:var(--teal); background:var(--teal-dim);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:22px; cursor:pointer;}
+  @media (max-width:860px){
+    nav > ul{display:none;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- SECTION HELPERS ---------- */
+  section{position:relative; z-index:1; padding:120px 0 96px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--teal);
+    letter-spacing:0.12em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow .idx{
+    color:var(--bg); background:var(--teal); padding:2px 7px; font-size:11px;
+    border-radius:1px;
+  }
+  .eyebrow::after{content:""; height:1px; flex:1; background:var(--line-strong); max-width:120px;}
+  h2.section-title{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:clamp(28px,3.4vw,42px); margin:0 0 40px; letter-spacing:-0.01em;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+    padding-top:140px; padding-bottom:80px; position:relative; overflow:hidden;
+  }
+  .frame-box{position:relative; display:inline-block; padding:28px 8px;}
+  .corner{position:absolute; width:16px; height:16px; border:1px solid var(--teal); opacity:0.7;}
+  .corner.tl{top:0; left:0; border-right:none; border-bottom:none;}
+  .corner.tr{top:0; right:0; border-left:none; border-bottom:none;}
+  .corner.bl{bottom:0; left:0; border-right:none; border-top:none;}
+  .corner.br{bottom:0; right:0; border-left:none; border-top:none;}
+
+  .hero-inner{display:grid; grid-template-columns:1.5fr 0.5fr; gap:56px; align-items:center;}
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-right{order:-1; display:flex; justify-content:center; margin-bottom:8px;}
+  }
+
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--text-muted);
+    letter-spacing:0.1em; margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow .blip{width:5px; height:5px; background:var(--teal); border-radius:50%;}
+
+  h1.hero-name{
+    font-family:'Fraunces', serif; font-weight:600; font-optical-sizing:auto;
+    font-size:clamp(36px,5.8vw,64px); line-height:1.05; letter-spacing:-0.01em;
+    margin:0 0 14px; max-width:820px; color:var(--text);
+  }
+  .hero-domain{
+    font-family:'IBM Plex Mono', monospace; font-size:clamp(12px,1.4vw,14.5px);
+    color:var(--teal); letter-spacing:0.08em; text-transform:uppercase;
+    margin:0 0 28px;
+  }
+  .hero-sub{
+    font-size:clamp(16px,1.8vw,18.5px); color:var(--text-muted); max-width:600px; margin:0 0 40px;
+    font-weight:400;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:52px;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; padding:14px 24px;
+    display:inline-flex; align-items:center; gap:10px; letter-spacing:0.03em;
+    transition:all 0.2s; cursor:pointer;
+  }
+  .btn-primary{background:var(--teal); color:#14151A; font-weight:600;}
+  .btn-primary:hover{background:#C6A46F; transform:translateY(-1px);}
+  .btn-ghost{border:1px solid var(--line-strong); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* ---------- HERO PHOTO FRAME ---------- */
+  .photo-frame{
+    position:relative; width:100%; max-width:190px; aspect-ratio:4/5;
+    border:1px solid var(--line-strong); background:var(--bg-panel);
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+    border-radius:3px;
+  }
+  .photo-frame .corner{width:14px; height:14px;}
+  .photo-frame img{width:100%; height:100%; object-fit:cover; display:block;}
+  .photo-placeholder{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    color:var(--text-faint); text-align:center; padding:18px;
+  }
+  .photo-placeholder .ph-mono{
+    font-family:'Fraunces', serif; font-size:26px; font-weight:500; color:var(--line-strong);
+    letter-spacing:0.02em;
+  }
+  .photo-placeholder .ph-text{font-family:'IBM Plex Mono', monospace; font-size:9.5px; line-height:1.7; letter-spacing:0.03em; text-transform:uppercase;}
+  .photo-caption{
+    margin-top:12px; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--text-faint);
+    letter-spacing:0.05em; text-transform:uppercase;
+  }
+
+  .chip-field{display:flex; flex-wrap:wrap; gap:10px; max-width:640px;}
+  .det-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-muted);
+    border:1px solid var(--line-strong); background:transparent;
+    padding:7px 12px; display:flex; gap:8px; align-items:center; letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .det-chip .conf{display:none;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:start;}
+  @media (max-width:860px){ .about-grid{grid-template-columns:1fr;} }
+  .about-body p{color:var(--text-muted); font-size:16px; margin:0 0 18px; max-width:60ch;}
+  .about-body strong{color:var(--text); font-weight:600;}
+  .stat-panel{
+    border:1px solid var(--line); background:var(--bg-panel);
+    padding:28px; display:flex; flex-direction:column; gap:22px;
+  }
+  .stat-row{display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--line); padding-bottom:16px;}
+  .stat-row:last-child{border-bottom:none; padding-bottom:0;}
+  .stat-label{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint); letter-spacing:0.05em; text-transform:uppercase;}
+  .stat-value{font-family:'Fraunces', serif; font-size:22px; font-weight:600; color:var(--teal);}
+
+  /* ---------- EXPERIENCE (terminal log) ---------- */
+  .terminal{
+    border:1px solid var(--line); background:#0D1526; overflow:hidden;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    border-bottom:1px solid var(--line); background:var(--bg-panel-2);
+  }
+  .term-bar span{width:10px; height:10px; border-radius:50%; background:var(--text-faint); opacity:0.5;}
+  .term-bar .lbl{margin-left:8px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint);}
+  .term-body{padding:26px 28px; font-family:'IBM Plex Mono', monospace; font-size:13.5px; color:var(--text-muted);}
+  .term-body .prompt{color:var(--teal);}
+  .term-body .job{color:var(--text); font-size:16px; font-weight:600; font-family:'Fraunces', serif; margin:2px 0 4px;}
+  .term-body .meta{color:var(--text-faint); margin-bottom:16px;}
+  .term-body ul{margin:0; padding:0; list-style:none;}
+  .term-body li{margin-bottom:10px; padding-left:20px; position:relative;}
+  .term-body li::before{content:">"; position:absolute; left:0; color:var(--amber);}
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:24px;}
+  @media (max-width:860px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    position:relative; border:1px solid var(--line); background:var(--bg-panel);
+    padding:26px; transition:border-color 0.25s, transform 0.25s;
+  }
+  .proj-card:hover{border-color:var(--teal); transform:translateY(-3px);}
+  .proj-card .corner{width:12px; height:12px; opacity:0; transition:opacity 0.25s; border-color:var(--teal);}
+  .proj-card:hover .corner{opacity:1;}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;}
+  .proj-id{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-faint);}
+  .proj-status{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--amber); border:1px solid var(--line-strong); background:var(--amber-dim); padding:3px 8px;}
+  .proj-title{font-family:'Fraunces', serif; font-size:20px; font-weight:600; margin:0 0 6px;}
+  .proj-cat{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--teal); margin-bottom:14px; letter-spacing:0.03em;}
+  .proj-desc{color:var(--text-muted); font-size:14.5px; margin:0 0 16px;}
+  .proj-skills{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tag{font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--text-muted); border:1px solid var(--line-strong); padding:4px 8px;}
+
+  /* ---------- TIMELINE (education) ---------- */
+  .timeline{position:relative; padding-left:28px; border-left:1px solid var(--line-strong);}
+  .tl-item{position:relative; margin-bottom:44px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-33px; top:4px; width:9px; height:9px;
+    background:var(--bg); border:2px solid var(--teal); border-radius:50%;
+  }
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint); margin-bottom:6px;}
+  .tl-title{font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin:0 0 4px;}
+  .tl-org{color:var(--text-muted); font-size:14.5px; margin-bottom:10px;}
+  .tl-desc{color:var(--text-muted); font-size:14px; margin:0; max-width:70ch;}
+  .tl-desc li{margin-bottom:6px;}
+
+  /* ---------- LEADERSHIP ---------- */
+  .lead-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:960px){ .lead-grid{grid-template-columns:1fr;} }
+  .lead-card{border:1px solid var(--line); background:var(--bg-panel); padding:24px;}
+  .lead-role{font-family:'Fraunces', serif; font-size:17px; font-weight:600; margin:0 0 2px;}
+  .lead-org{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--amber); margin-bottom:4px;}
+  .lead-date{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-faint); margin-bottom:14px;}
+  .lead-desc{color:var(--text-muted); font-size:14px; margin:0;}
+
+  /* ---------- AWARDS ---------- */
+  .award-list{display:flex; flex-direction:column;}
+  .award-item{
+    display:grid; grid-template-columns:120px 1fr auto; gap:24px; align-items:baseline;
+    padding:20px 0; border-bottom:1px solid var(--line);
+  }
+  .award-item:first-child{border-top:1px solid var(--line);}
+  @media (max-width:700px){ .award-item{grid-template-columns:1fr; gap:4px;} }
+  .award-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--teal);}
+  .award-name{font-family:'Fraunces', serif; font-size:16.5px; font-weight:600;}
+  .award-issuer{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint); text-align:right;}
+  @media (max-width:700px){ .award-issuer{text-align:left;} }
+
+  /* ---------- CERTS ---------- */
+  .cert-grid{display:flex; flex-wrap:wrap; gap:12px;}
+  .cert-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    border:1px solid var(--line-strong); padding:10px 16px; color:var(--text-muted);
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .cert-chip .c-name{color:var(--text); font-size:13.5px;}
+  .cert-chip .c-org{font-size:11px; color:var(--text-faint);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    border:1px solid var(--line); background:var(--bg-panel);
+    padding:56px; text-align:center; position:relative;
+  }
+  .contact-panel .corner{border-color:var(--amber);}
+  .contact-title{font-family:'Fraunces', serif; font-size:clamp(28px,4vw,44px); font-weight:700; margin:0 0 16px;}
+  .contact-sub{color:var(--text-muted); max-width:520px; margin:0 auto 36px; font-size:15.5px;}
+  .contact-actions{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+
+  footer{
+    border-top:1px solid var(--line); padding:32px 0; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="wrap nav-inner">
+    <nav>
+      <ul>
+        <li><a href="#about"><span class="idx">[01]</span>ABOUT</a></li>
+        <li><a href="#experience"><span class="idx">[02]</span>EXPERIENCE</a></li>
+        <li><a href="#projects"><span class="idx">[03]</span>PROJECTS</a></li>
+        <li><a href="#education"><span class="idx">[04]</span>EDUCATION</a></li>
+        <li><a href="#leadership"><span class="idx">[05]</span>LEADERSHIP</a></li>
+        <li><a href="#awards"><span class="idx">[06]</span>AWARDS</a></li>
+        <li><a href="#contact"><span class="idx">[07]</span>CONTACT</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#contact">GET_IN_TOUCH →</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+  <div id="mobileMenu" style="display:none; border-top:1px solid var(--line); background:var(--bg);">
+    <ul style="list-style:none; margin:0; padding:12px 24px; display:flex; flex-direction:column; gap:14px;">
+      <li><a href="#about" class="mono" style="font-size:13px; color:var(--text-muted);">[01] ABOUT</a></li>
+      <li><a href="#experience" class="mono" style="font-size:13px; color:var(--text-muted);">[02] EXPERIENCE</a></li>
+      <li><a href="#projects" class="mono" style="font-size:13px; color:var(--text-muted);">[03] PROJECTS</a></li>
+      <li><a href="#education" class="mono" style="font-size:13px; color:var(--text-muted);">[04] EDUCATION</a></li>
+      <li><a href="#leadership" class="mono" style="font-size:13px; color:var(--text-muted);">[05] LEADERSHIP</a></li>
+      <li><a href="#awards" class="mono" style="font-size:13px; color:var(--text-muted);">[06] AWARDS</a></li>
+      <li><a href="#contact" class="mono" style="font-size:13px; color:var(--text-muted);">[07] CONTACT</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <section id="top" class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow"><span class="blip"></span>NAGPUR, INDIA · FINAL-YEAR B.TECH · ARTIFICIAL INTELLIGENCE</div>
+
+        <h1 class="hero-name">Manashree Jibhkate</h1>
+        <p class="hero-domain">AI/ML Engineer · Computer Vision · Deep Learning · Generative AI</p>
+
+        <p class="hero-sub">
+          Building intelligent systems that see, listen, and reason — from real-time accident
+          detection to an ocean-data chatbot built for Smart India Hackathon.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">VIEW_PROJECTS →</a>
+          <a class="btn btn-ghost" href="resume/Manashree Resume.pdf">DOWNLOAD_RESUME ↓</a>
+          <a class="btn btn-ghost" href="#contact">CONTACT →</a>
+        </div>
+
+        <div class="chip-field">
+          <div class="det-chip">COMPUTER VISION</div>
+          <div class="det-chip">DEEP LEARNING</div>
+          <div class="det-chip">LLM / RAG</div>
+          <div class="det-chip">LEADERSHIP</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div>
+          <div class="photo-frame" id="photoFrame">
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+            <!--
+              TO ADD YOUR PHOTO:
+              Replace the .photo-placeholder div below with:
+              <img src="your-photo.jpg" alt="Manashree Jibhkate">
+              (keep the four <span class="corner ..."> lines as they are)
+            -->
+            <img src="image/Manashree.jpeg" alt="Manashree Jibhkate">
+              
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow"><span class="idx">01</span>Profile</div>
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <div class="about-body">
+          <p>
+            I'm a final-year <strong>B.Tech student in Artificial Intelligence</strong> at St. Vincent Pallotti
+            College of Engineering &amp; Technology, building AI systems that solve tangible problems —
+            detecting road accidents in live video, flagging deepfake media, and helping candidates
+            rehearse for interviews with AI-generated feedback.
+          </p>
+          <p>
+            My core stack is <strong>Python, SQL, Machine Learning, Deep Learning, and Computer Vision</strong>,
+            backed by a working knowledge of database systems and cloud fundamentals on AWS. I like
+            projects that combine perception (seeing, hearing) with reasoning (LLMs, RAG) — accident
+            detection, deepfake forensics, and an oceanographic-data assistant are all variations on
+            that theme.
+          </p>
+          <p>
+            Outside the lab, I'm <strong>Vice President of the Rotaract Club</strong> and
+            <strong> Secretary of the AI Prabodha Forum</strong>, where I plan hackathons and technical
+            events for a few hundred students at a time — leadership that keeps my engineering
+            grounded in how real teams actually ship things.
+          </p>
+        </div>
+        <div class="stat-panel">
+          <div class="stat-row"><span class="stat-label">CGPA</span><span class="stat-value">~8.5</span></div>
+          <div class="stat-row"><span class="stat-label">Grad. Year</span><span class="stat-value">2027</span></div>
+          <div class="stat-row"><span class="stat-label">Hackathon Rank</span><span class="stat-value">11th / National</span></div>
+          <div class="stat-row"><span class="stat-label">Core Domains</span><span class="stat-value">CV · NLP · LLM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow"><span class="idx">02</span>Work</div>
+      <h2 class="section-title">Experience</h2>
+      <div class="terminal">
+        <div class="term-bar">
+          <span></span><span></span><span></span>
+          <span class="lbl">experience.log</span>
+        </div>
+        <div class="term-body">
+          <div><span class="prompt">$</span> whoami --role intern</div>
+          <div class="job">AI/ML Intern · InternPe</div>
+          <div class="meta">Jun 2025 – Jul 2025 · 2 mos · Remote, India</div>
+          <ul>
+            <li>Built and evaluated ML models for House Price, Breast Cancer, and Car Price prediction using Python.</li>
+            <li>Ran data preprocessing, feature engineering, and model tuning to improve prediction accuracy.</li>
+            <li>Practiced supervised learning, exploratory data analysis, and model validation under mentor guidance.</li>
+            <li>Sharpened analytical thinking and collaboration by working on industry-style AI/ML briefs.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow"><span class="idx">03</span>Selected Work</div>
+      <h2 class="section-title">Projects</h2>
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="proj-top"><span class="proj-id mono">DET-01</span><span class="proj-status">PLATFORM</span></div>
+          <h3 class="proj-title">AI Interview Assistant</h3>
+          <div class="proj-cat">NLP · Generative AI</div>
+          <p class="proj-desc">A mock-interview platform that reads a candidate's resume and generates personalized questions, then scores answers with automated feedback.</p>
+          <div class="proj-skills">
+            <span class="skill-tag">Python</span><span class="skill-tag">NLP</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">Resume Parsing</span><span class="skill-tag">GenAI</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="proj-top"><span class="proj-id mono">DET-02</span><span class="proj-status">DEPLOYED</span></div>
+          <h3 class="proj-title">Accident Detection & Alert System</h3>
+          <div class="proj-cat">Computer Vision · YOLOv8</div>
+          <p class="proj-desc">Real-time road-accident detection from live video using YOLOv8, with an automated emergency-alert pipeline and geospatial awareness.</p>
+          <div class="proj-skills">
+            <span class="skill-tag">YOLOv8</span><span class="skill-tag">OpenCV</span><span class="skill-tag">Python</span><span class="skill-tag">GeoSpatial AI</span><span class="skill-tag">Real-time Inference</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="proj-top"><span class="proj-id mono">DET-03</span><span class="proj-status">PROTOTYPE</span></div>
+          <h3 class="proj-title">Autonomous Search & Rescue Drone</h3>
+          <div class="proj-cat">Robotics · Computer Vision</div>
+          <p class="proj-desc">An autonomous drone concept pairing GPS navigation with YOLO-based human detection to locate victims in disaster scenarios.</p>
+          <div class="proj-skills">
+            <span class="skill-tag">Computer Vision</span><span class="skill-tag">YOLO</span><span class="skill-tag">Robotics</span><span class="skill-tag">GPS Navigation</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="proj-top"><span class="proj-id mono">DET-04</span><span class="proj-status">RESEARCH</span></div>
+          <h3 class="proj-title">Deepfake Face-Swap Detection</h3>
+          <div class="proj-cat">Deep Learning · Forensics</div>
+          <p class="proj-desc">A vision model that flags manipulated face-swap videos through image processing and feature extraction, evaluated on real deepfake datasets.</p>
+          <div class="proj-skills">
+            <span class="skill-tag">Deep Learning</span><span class="skill-tag">Computer Vision</span><span class="skill-tag">Feature Extraction</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="proj-top"><span class="proj-id mono">DET-05</span><span class="proj-status">SIH 2025</span></div>
+          <h3 class="proj-title">FloatChat</h3>
+          <div class="proj-cat">LLM · RAG · Data Engineering</div>
+          <p class="proj-desc">A conversational AI over ARGO oceanographic data — combining SQL, Parquet, and vector databases with RAG for context-aware answers, built for Smart India Hackathon.</p>
+          <div class="proj-skills">
+            <span class="skill-tag">LLM</span><span class="skill-tag">RAG</span><span class="skill-tag">Vector DB</span><span class="skill-tag">SQL</span><span class="skill-tag">Data Engineering</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="eyebrow"><span class="idx">04</span>Academics</div>
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date mono">Jun 2023 – Jun 2027</div>
+          <div class="tl-title">B.Tech, Artificial Intelligence</div>
+          <div class="tl-org">St. Vincent Pallotti College of Engineering & Technology</div>
+          <ul class="tl-desc">
+            <li>Maintaining a CGPA of ~8.5 with a focus on AI, ML, Deep Learning, Computer Vision, Python, SQL, and DBMS.</li>
+            <li>Represented the college at a national-level hackathon, placing 11th with an AI-driven solution.</li>
+            <li>Serving as Vice President, Rotaract Club and Secretary, AI Prabodha Forum.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date mono">Apr 2022 – Mar 2023</div>
+          <div class="tl-title">Higher Secondary Certificate (HSC) — Class 12</div>
+          <div class="tl-org">St. Paul Junior & Senior College, Nagpur</div>
+          <ul class="tl-desc">
+            <li>Focused on Mathematics, Physics, and Computer Science, building the foundation for AI studies.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date mono">Jun 2011 – Mar 2021</div>
+          <div class="tl-title">Secondary School Certificate (ICSE) — Class 10</div>
+          <div class="tl-org">Marie Poussepin's Academy</div>
+          <ul class="tl-desc">
+            <li>Completed the ICSE curriculum with 85%, with a strong base in Mathematics, Science, and English.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="wrap">
+      <div class="eyebrow"><span class="idx">05</span>Beyond the Lab</div>
+      <h2 class="section-title">Leadership & Volunteering</h2>
+      <div class="lead-grid">
+
+        <div class="lead-card">
+          <div class="lead-role">Vice President</div>
+          <div class="lead-org">Rotaract Club of SVPCET</div>
+          <div class="lead-date mono">Nov 2025 – Present</div>
+          <p class="lead-desc">Co-led the Pallotti National HackFest end to end — registrations, sponsorship, logistics, and volunteers — plus community-service and leadership programs for the club.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-role">Secretary</div>
+          <div class="lead-org">AI Prabodha Forum</div>
+          <div class="lead-date mono">Feb 2025 – Present</div>
+          <p class="lead-desc">Coordinate AI workshops, seminars, and hackathons for the AI department, working across faculty, student leads, and volunteers.</p>
+        </div>
+
+        <div class="lead-card">
+          <div class="lead-role">Secretary</div>
+          <div class="lead-org">Dataventics GenAI Hackathon</div>
+          <div class="lead-date mono">Aug 2025</div>
+          <p class="lead-desc">Owned event documentation and participant coordination for a large-scale AI hackathon, keeping logistics and communication running smoothly.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="wrap">
+      <div class="eyebrow"><span class="idx">06</span>Recognition</div>
+      <h2 class="section-title">Honors, Awards & Certifications</h2>
+      <div class="award-list">
+        <div class="award-item"><span class="award-date">Jun 2026</span><span class="award-name">PARAKRAM Annual District Award</span><span class="award-issuer">Rotary International</span></div>
+        <div class="award-item"><span class="award-date">Nov 2025</span><span class="award-name">College Champion — Kho Kho & Handball</span><span class="award-issuer">SVPCET</span></div>
+        <div class="award-item"><span class="award-date">Oct 2025</span><span class="award-name">University-Level Sports Player</span><span class="award-issuer">RTMNU</span></div>
+        <div class="award-item"><span class="award-date">Aug 2025</span><span class="award-name">Pallotti National HackFest — Organizer Recognition</span><span class="award-issuer">SVPCET</span></div>
+        <div class="award-item"><span class="award-date">Feb 2025</span><span class="award-name">11th Rank, National-Level Hackathon</span><span class="award-issuer">CMR College of Engg. & Tech, Hyderabad</span></div>
+      </div>
+
+      <div style="height:40px"></div>
+
+      <div class="cert-grid">
+        <div class="cert-chip"><span class="c-name">MATLAB Onramp</span><span class="c-org">MathWorks</span></div>
+        <div class="cert-chip"><span class="c-name">Getting Started with Compute</span><span class="c-org">AWS</span></div>
+        <div class="cert-chip"><span class="c-name">Getting Started with Storage</span><span class="c-org">AWS</span></div>
+        <div class="cert-chip"><span class="c-name">Energy Literacy Training</span><span class="c-org">Energy Swaraj Foundation</span></div>
+        <div class="cert-chip"><span class="c-name">AI and Machine Learning</span><span class="c-org">Infosys Springboard</span></div>
+        <div class="cert-chip"><span class="c-name">Python Full Stack Developer</span><span class="c-org">EduSkills</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="eyebrow" style="justify-content:center"><span class="idx" style="background:var(--amber)">07</span>Contact</div>
+        <h2 class="contact-title">Let's build something<br/>that sees and reasons.</h2>
+        <p class="contact-sub">
+          Open to AI/ML internships, research collaborations, and interesting problems in
+          computer vision or applied NLP. Reach out — I reply quickly.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:jibhkatejyoti@gmail.com">EMAIL_ME →</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/manashree-jibhkate-94ab44352" target="_blank" rel="noopener">LINKEDIN →</a>
+          <a class="btn btn-ghost" href="https://github.com/Manashreejibhkate" target="_blank" rel="noopener">GITHUB →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" id="footerText">© 2026 Manashree Jibhkate · Nagpur, India</div>
+</footer>
+
+<script>
+  var toggle = document.getElementById('navToggle');
+  var menu = document.getElementById('mobileMenu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function(){
+      menu.style.display = (menu.style.display === 'none') ? 'block' : 'none';
+    });
+    menu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ menu.style.display = 'none'; });
+    });
+  }
+  var yearEl = document.getElementById('footerText');
+  if (yearEl) {
+    yearEl.textContent = '© ' + new Date().getFullYear() + ' Manashree Jibhkate · Nagpur, India';
+  }
+</script>
+</body>
+</html>
